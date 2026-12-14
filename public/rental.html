@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Напрокат — КіноХвиля</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="rental">
+  <main class="page"><div class="container">
+    <h1>Напрокат</h1>
+    <p class="lead">Фільми в прокаті з цінами оренди. Натисніть на картку, щоб побачити опис і залишити заявку.</p>
+
+    <div class="filter-bar">
+      <button class="btn" id="fBtn"><i data-icon="settings"></i> Фільтри <span id="fCount"></span></button>
+      <button class="btn ghost hidden" id="fReset"><i data-icon="close"></i> Скинути фільтри</button>
+      <span class="muted" id="fFound"></span>
+    </div>
+
+    <div class="card filter-panel" id="fPanel">
+      <div><h4>Країна</h4><div id="fCountries"></div></div>
+      <div><h4>Жанр</h4><div id="fGenres"></div></div>
+      <div><h4>Вік</h4><div id="fAges"></div></div>
+      <div>
+        <h4>Тривалість: до <span class="range-val" id="durVal"></span></h4>
+        <input type="range" id="durRange">
+        <h4 style="margin-top:1.2rem">Ціна: до <span class="range-val" id="priceVal"></span></h4>
+        <input type="range" id="priceRange">
+      </div>
+    </div>
+
+    <div class="grid" id="list"></div>
+  </div></main>
+  <script src="/js/icons.js"></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/rental.js"></script>
+</body>
+</html>

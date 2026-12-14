@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Адмін-панель — КіноХвиля</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="admin">
+  <main class="page"><div class="container" id="adminRoot">
+    <div class="empty">Завантаження…</div>
+  </div></main>
+
+  <!-- Шаблон форми фільму: admin.js копіює його у вікно для додавання і редагування -->
+  <template id="movieForm">
+    <h2 class="f-title">Фільм</h2>
+    <form>
+      <label>Назва</label><input name="title" required>
+      <label>Опис</label><textarea name="description"></textarea>
+      <div class="field-row">
+        <div><label>Тривалість (хв)</label><input name="duration_min" type="number" min="1" max="600" required></div>
+        <div><label>Ціна оренди (грн)</label><input name="rental_price" type="number" min="0" required></div>
+      </div>
+      <div class="field-row">
+        <div><label>Країна</label><select name="country_id"></select></div>
+        <div><label>Жанр</label><select name="genre_id"></select></div>
+      </div>
+      <div class="field-row">
+        <div><label>Віковий рейтинг</label><select name="age_rating_id"></select></div>
+        <div></div>
+      </div>
+      <div class="field-row">
+        <div><label>Дата прем'єри</label><input name="release_date" type="date" required></div>
+        <div><label>Статус</label>
+          <select name="status">
+            <option value="showing">У прокаті</option>
+            <option value="soon">Незабаром</option>
+            <option value="archived">Знято з прокату</option>
+          </select></div>
+      </div>
+      <input type="hidden" name="emoji">
+      <input type="hidden" name="hue">
+      <label>Постер (картинка JPG, PNG або WebP — необов'язково)</label>
+      <input type="hidden" name="image">
+      <div class="upload-row">
+        <input type="file" id="posterFile" accept="image/png,image/jpeg,image/webp">
+        <button type="button" class="btn small ghost" id="posterClear">Прибрати</button>
+      </div>
+      <div class="hue-preview"></div>
+      <div class="error-text"></div>
+      <button class="btn" style="width:100%;margin-top:.6rem">Зберегти</button>
+    </form>
+  </template>
+
+  <script src="/js/icons.js"></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>
