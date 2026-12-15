@@ -1,0 +1,8 @@
+{
+  "name": "cinema-kinokhvylia",
+  "version": "1.0.0",
+  "description": "Курсова робота: автоматизована система управління кінотеатром",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=22.13" }
+}
